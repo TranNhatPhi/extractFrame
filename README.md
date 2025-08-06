@@ -17,9 +17,27 @@ Bộ công cụ Python để trích xuất frames từ video với các khoảng
 - ✅ Hiển thị thông tin chi tiết về video
 - ✅ Theo dõi tiến trình xử lý real-time
 - ✅ Tạo file summary chi tiết cho mỗi lần chạy
-- ✅ Hỗ trợ nhiều định dạng video (MP4, AVI, MOV, MKV, WMV, FLV)
+- ✅ Hỗ trợ nhiều định dạng video (MP4, DAV, AVI, MOV, MKV, WMV, FLV)
+- ✅ Đặc biệt tối ưu cho file MP4 và DAV (camera giám sát)
 - ✅ Tự động phát hiện video trong thư mục hiện tại
 - ✅ Đặt tên file có timestamp dễ hiểu
+
+## 🎥 Hỗ trợ định dạng video
+
+### Định dạng được hỗ trợ đầy đủ:
+- **MP4** - Định dạng phổ biến nhất, tương thích tốt
+- **DAV** - File từ camera giám sát (DVR/NVR systems)
+- **AVI** - Định dạng truyền thống Windows
+- **MOV** - Định dạng Apple QuickTime
+- **MKV** - Container mở, chất lượng cao
+- **WMV** - Windows Media Video
+- **FLV** - Flash Video
+
+### Lưu ý đặc biệt cho file DAV:
+- File DAV từ camera giám sát có thể có metadata đặc biệt
+- Script tự động xử lý và trích xuất frame chính xác
+- Hỗ trợ DAV từ các hệ thống: Hikvision, Dahua, XMEye, v.v.
+- Thời gian trong tên file được tính chính xác theo timeline gốc
 
 ## 🔧 Yêu cầu hệ thống
 
@@ -89,15 +107,18 @@ python -c "import numpy; print('NumPy version:', numpy.__version__)"
 ```bash
 # Script 1 giây (nhiều frame nhất)
 python ExtractFrame1s.py "video.mp4" -o "frames_1s"
+python ExtractFrame1s.py "camera_recording.dav" -o "frames_1s"
 
 # Script 5 giây (cân bằng)
 python ExtractFrame5s.py "video.mp4" -o "frames_5s"
+python ExtractFrame5s.py "surveillance.dav" -o "frames_5s"
 
 # Script 10 giây (ít frame nhất)
 python extractframe10s.py "video.mp4" -o "frames_10s"
+python extractframe10s.py "security_cam.dav" -o "frames_10s"
 
 # Cú pháp chung
-python [script_name] "đường_dẫn_video.mp4" -o "thư_mục_output"
+python [script_name] "đường_dẫn_video.[mp4|dav]" -o "thư_mục_output"
 ```
 
 ### Phương pháp 2: Tự động phát hiện video
@@ -117,6 +138,8 @@ Mở script tương ứng và uncomment dòng:
 
 ```python
 video_path = "video/your_video.mp4"  # Thay đổi path này
+# hoặc
+video_path = "video/camera_record.dav"  # Cho file camera giám sát
 # Sau đó gọi hàm tương ứng:
 # extract_frames_1s_interval(video_path)   # Cho 1s
 # extract_frames_5s_interval(video_path)   # Cho 5s  
@@ -262,40 +285,58 @@ python ExtractFrame5s.py "your_video.mp4"
 
 ### Ví dụ 1: Video ngắn với từng loại script
 ```bash
-# Chi tiết cao (mỗi 1 giây)
+# Chi tiết cao (mỗi 1 giây) - File MP4
 python ExtractFrame1s.py "short_video.mp4" -o "detailed_frames"
 
-# Cân bằng (mỗi 5 giây) 
-python ExtractFrame5s.py "short_video.mp4" -o "balanced_frames"
+# Cân bằng (mỗi 5 giây) - File DAV từ camera
+python ExtractFrame5s.py "camera_footage.dav" -o "surveillance_frames"
 
-# Tổng quan (mỗi 10 giây)
-python extractframe10s.py "short_video.mp4" -o "overview_frames"
+# Tổng quan (mỗi 10 giây) - File MP4
+python extractframe10s.py "long_video.mp4" -o "overview_frames"
 ```
 
-### Ví dụ 2: Video dài với output folder tùy chỉnh
+### Ví dụ 2: Xử lý file camera giám sát (DAV)
 ```bash
-# Chọn script phù hợp với video dài
+# Trích xuất từ file DAV với các khoảng thời gian khác nhau
+python ExtractFrame1s.py "security_cam_20240101.dav" -o "security_detailed"
+python ExtractFrame5s.py "security_cam_20240101.dav" -o "security_balanced"
+python extractframe10s.py "security_cam_20240101.dav" -o "security_overview"
+```
+
+### Ví dụ 3: Video dài với output folder tùy chỉnh
+```bash
+# Chọn script phù hợp với video dài - MP4
 python extractframe10s.py "long_movie.mp4" -o "movie_overview"
-python ExtractFrame5s.py "long_movie.mp4" -o "movie_detailed"  
+python ExtractFrame5s.py "long_movie.mp4" -o "movie_detailed"
+
+# Xử lý file DAV dài từ camera 24/7
+python extractframe10s.py "24h_surveillance.dav" -o "daily_overview"
+python ExtractFrame5s.py "nighttime_record.dav" -o "security_check"
 ```
 
-### Ví dụ 3: Batch processing nhiều video
+### Ví dụ 4: Batch processing nhiều video (MP4 & DAV)
 ```bash
-# Xử lý nhiều video cùng lúc
+# Xử lý nhiều video MP4 cùng lúc
 python ExtractFrame5s.py "video1.mp4" -o "frames_video1"
 python ExtractFrame5s.py "video2.mp4" -o "frames_video2"
-python ExtractFrame5s.py "video3.mp4" -o "frames_video3"
+
+# Xử lý nhiều file DAV từ camera khác nhau
+python ExtractFrame5s.py "cam1_20240801.dav" -o "frames_cam1"
+python ExtractFrame5s.py "cam2_20240801.dav" -o "frames_cam2"
+python ExtractFrame5s.py "cam3_20240801.dav" -o "frames_cam3"
 ```
 
-### Ví dụ 4: Workflow hoàn chỉnh
+### Ví dụ 5: Workflow hoàn chỉnh
 ```bash
 # 1. Tạo environment và cài đặt
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 
-# 2. Test với video mẫu
+# 2. Test với video mẫu (MP4 hoặc DAV)
 python ExtractFrame5s.py "test_video.mp4"
+# hoặc
+python ExtractFrame5s.py "test_camera.dav"
 
 # 3. Kiểm tra kết quả
 dir extracted_frames_5s  # Windows
